@@ -4,15 +4,14 @@ import axios from "axios";
 
 function App() {
   const [userData, setUserData] = useState([]);
-  const [index, setIndex] = useState(1)
+  const [index, setIndex] = useState(1);
 
   const getData = async () => {
     try {
       const respose = await axios.get(
-      `https://picsum.photos/v2/list?page=${index}&limit=12`,
+        `https://picsum.photos/v2/list?page=${index}&limit=12`,
       );
       setUserData(respose.data);
-    
     } catch (error) {
       console.log(error.message);
     }
@@ -51,53 +50,40 @@ function App() {
 
   return (
     <>
-    
-        <div className="bg-black  h-full text-white">
-      <div className="min-h-screen bg-gray-950 p-4 sm:p-6">
-        <div className="flex flex-wrap gap-5 justify-center">
-          {printUserData}
+      <div className="bg-black  h-full text-white">
+        <div className="min-h-screen bg-gray-950 p-4 sm:p-6">
+          <div className="flex flex-wrap gap-5 justify-center">
+            {printUserData}
+          </div>
+        </div>
+
+        <div className="flex justify-center items-center  p-4 gap-4">
+          <button
+            onClick={() => {
+              if (index > 1) {
+                setIndex(index - 1);
+                console.log("Previous button clicked");
+              }
+            }}
+            className="bg-amber-400 cursor-pointer active:scale-95 text-black rounded px-4 py-2 font-semibold"
+          >
+            Prev
+          </button>
+
+          <h1>Page {index}</h1>
+
+          <button
+            onClick={() => {
+              setIndex(index + 1);
+              console.log("Next button clicked");
+            }}
+            className="bg-amber-400 cursor-pointer active:scale-95 text-black rounded px-4 py-2 font-semibold"
+          >
+            Next
+          </button>
         </div>
       </div>
-         
-     
-     <div className="flex justify-center items-center  p-4 gap-4">
-
-  <button
-    onClick={() => {
-      if(index > 1){
- setIndex(index - 1);
-      console.log("Previous button clicked");
-      }
-     
-    }}
-    className="bg-amber-400 cursor-pointer active:scale-95 text-black rounded px-4 py-2 font-semibold"
-  >
-    Prev
-  </button>
-
-<h1>Page {index}</h1>
-
-  <button
-    onClick={() => {
-      setIndex(index + 1);
-      console.log("Next button clicked");
-    }}
-    className="bg-amber-400 cursor-pointer active:scale-95 text-black rounded px-4 py-2 font-semibold"
-  >
-    Next
-  </button>
-
-</div>
-    </div>
-
-
-    
-    
-    
     </>
-
-
-
   );
 }
 
