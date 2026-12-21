@@ -9,6 +9,7 @@ import Product from './pages/Product'
 import Men from './pages/Men'
 import Women from './pages/Women'
 import {Routes, Route } from 'react-router-dom'
+import Dynamic from './pages/Dynamic'
 
 function App() {
   return (
@@ -18,6 +19,9 @@ function App() {
   <Route path='/' element={<Home />} />
   <Route path='/about' element={<About />} />
   <Route path='/contact' element={<Contact/>} />
+   <Route path='/contact/:id' element={<Dynamic/>}/>
+
+
   <Route path='/product' element={<Product/>} >
   
   <Route path='men' element={<Men/>} />
